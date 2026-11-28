@@ -230,7 +230,7 @@
       } else if (t.dataset.typeToggle === "video") {
         state.showVideos = t.checked;
         render();
-      } else if (t.dataset.extToggle) {
+      } else if (t.dataset.extToggle !== undefined) {
         if (t.checked) state.hiddenExts.delete(t.dataset.extToggle);
         else state.hiddenExts.add(t.dataset.extToggle);
         render();
@@ -240,6 +240,9 @@
     async function boot() {
       state.items = null;
       state.error = null;
+      state.showImages = true;
+      state.showVideos = true;
+      state.hiddenExts = new Set();
       state.selectedFolders = [];
       state.forceShow = false;
       state.hideFailed = false;
