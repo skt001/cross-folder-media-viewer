@@ -176,13 +176,16 @@
           ${bodyContent}
         </main>`;
 
-      // Attach error handlers. Only set the in-memory failed flag; do not re-render here.
+      // Attach error handlers after rendering, and update the view if failed items are hidden.
       app.querySelectorAll("img[data-path], video[data-path]").forEach((el) => {
         el.addEventListener("error", () => {
           const path = el.dataset.path;
           if (!path || !state.items) return;
           const item = state.items.find((i) => i.path === path);
-          if (item) item.failed = true;
+          if (item) {
+            item.failed = true;
+            if (state.hideFailed) render();
+          }
         }, { once: true });
       });
     }

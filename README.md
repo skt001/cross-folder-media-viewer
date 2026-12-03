@@ -7,7 +7,7 @@ A static web viewer for browsing photos and movies kept across multiple folders,
 ## How it works
 
 1. Place the files from this repository in the folder that holds your photos and movies.
-2. Build `media.json`, an index of every photo/movie found (dotfiles and dot-folders are skipped). Re-run this whenever files are added or removed:
+2. Build `media.json`, an index of every photo/movie found (dotfiles, dot-folders, and symbolic links are skipped). Re-run this whenever files are added or removed:
    - Windows: double-click `update.bat` (runs `update.ps1`).
    - Mac/Linux: run `update.sh` (runs `update.py`; requires Python 3).
 3. Serve that folder over HTTP (e.g. a NAS's static web server).

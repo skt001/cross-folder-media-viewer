@@ -63,6 +63,16 @@ try {
             if ($dot -le 0 -or $dot -eq ($name.Length - 1)) { continue }
             $ext = $name.Substring($dot + 1).ToLowerInvariant()
             if (-not $kindOf.ContainsKey($ext)) { continue }
+            try {
+                $attr = [System.IO.File]::GetAttributes($f)
+            } catch {
+                $skippedUnreadable.Add($f)
+                continue
+            }
+            if (($attr -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+                $skippedLinks.Add($f)
+                continue
+            }
             $rel = $f.Substring($prefix.Length)
             if ($sep -eq '\') { $rel = $rel.Replace('\', '/') }
             $paths.Add($rel)
